@@ -1,0 +1,6 @@
+work/
+build/
+installer/patch/
+*.zip
+__pycache__/
+*.pyc

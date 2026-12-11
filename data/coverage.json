@@ -1,0 +1,179 @@
+{
+ "total": 3946,
+ "translated": 3946,
+ "by_section": {
+  "tagline": {
+   "total": 1,
+   "done": 1
+  },
+  "menu": {
+   "total": 8,
+   "done": 8
+  },
+  "info": {
+   "total": 19,
+   "done": 19
+  },
+  "desktop": {
+   "total": 3,
+   "done": 3
+  },
+  "presence": {
+   "total": 11,
+   "done": 11
+  },
+  "pluginWindow": {
+   "total": 2,
+   "done": 2
+  },
+  "common": {
+   "total": 7,
+   "done": 7
+  },
+  "multiplayer": {
+   "total": 84,
+   "done": 84
+  },
+  "singleplayer": {
+   "total": 108,
+   "done": 108
+  },
+  "options": {
+   "total": 44,
+   "done": 44
+  },
+  "hud": {
+   "total": 223,
+   "done": 223
+  },
+  "worlds": {
+   "total": 23,
+   "done": 23
+  },
+  "social": {
+   "total": 133,
+   "done": 133
+  },
+  "emotes": {
+   "total": 32,
+   "done": 32
+  },
+  "chat": {
+   "total": 135,
+   "done": 135
+  },
+  "party": {
+   "total": 11,
+   "done": 11
+  },
+  "partyMenu": {
+   "total": 60,
+   "done": 60
+  },
+  "storage": {
+   "total": 41,
+   "done": 41
+  },
+  "trade": {
+   "total": 19,
+   "done": 19
+  },
+  "portal": {
+   "total": 132,
+   "done": 132
+  },
+  "biomes": {
+   "total": 6,
+   "done": 6
+  },
+  "appearance": {
+   "total": 70,
+   "done": 70
+  },
+  "placeFlavor": {
+   "total": 2,
+   "done": 2
+  },
+  "places": {
+   "total": 2,
+   "done": 2
+  },
+  "meals": {
+   "total": 42,
+   "done": 42
+  },
+  "inventory": {
+   "total": 104,
+   "done": 104
+  },
+  "classes": {
+   "total": 42,
+   "done": 42
+  },
+  "skills": {
+   "total": 110,
+   "done": 110
+  },
+  "character": {
+   "total": 69,
+   "done": 69
+  },
+  "dress": {
+   "total": 39,
+   "done": 39
+  },
+  "worldEditor": {
+   "total": 46,
+   "done": 46
+  },
+  "instances": {
+   "total": 97,
+   "done": 97
+  },
+  "folk": {
+   "total": 47,
+   "done": 47
+  },
+  "mobs": {
+   "total": 27,
+   "done": 27
+  },
+  "items": {
+   "total": 726,
+   "done": 726
+  },
+  "crafting": {
+   "total": 681,
+   "done": 681
+  },
+  "blueprints": {
+   "total": 236,
+   "done": 236
+  },
+  "realm": {
+   "total": 109,
+   "done": 109
+  },
+  "realmPortal": {
+   "total": 51,
+   "done": 51
+  },
+  "progress": {
+   "total": 147,
+   "done": 147
+  },
+  "avatar": {
+   "total": 95,
+   "done": 95
+  },
+  "figureMenu": {
+   "total": 5,
+   "done": 5
+  },
+  "talk": {
+   "total": 97,
+   "done": 97
+  }
+ },
+ "untranslated": []
+}
