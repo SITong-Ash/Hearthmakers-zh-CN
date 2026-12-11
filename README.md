@@ -1,5 +1,7 @@
 # Hearthmakers 简体中文补丁（社区汉化）
 
+[![GitHub stars](https://img.shields.io/github/stars/SITong-Ash/Hearthmakers-zh-CN?style=flat-square&color=yellow)](https://github.com/SITong-Ash/Hearthmakers-zh-CN/stargazers) [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0%20%2B%20MIT-blue?style=flat-square)](LICENSE) [![Game build](https://img.shields.io/badge/game%200.1.10-a40fe9ab-informational?style=flat-square)]() [![Strings](https://img.shields.io/badge/strings-3946%2F3946-brightgreen?style=flat-square)]() [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey?style=flat-square)]()
+
 [Hearthmakers](https://hearthmakers.the-gearfinder.org)（The Gearfinder Studios）的简体中文汉化项目。
 
 游戏当前版本 **0.1.10**（游戏内容 commit `a40fe9ab`），界面原本只有 English / Português (Brasil)，
@@ -34,7 +36,7 @@ The Gearfinder Studios，本仓库不分发它们**。仓库只包含：
 需要 Python 3.8+，游戏已启动过一次（`%APPDATA%\Hearthmakers\game\installed.json` 存在）。
 
 ```bat
-git clone https://github.com/<you>/Hearthmakers-zh-CN
+git clone https://github.com/SITong-Ash/Hearthmakers-zh-CN
 cd Hearthmakers-zh-CN
 python tools\build_patch.py         :: 在你的游戏副本上生成 installer\patch\
 installer\install.bat               :: 安装（自动备份，可卸载）
