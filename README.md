@@ -14,7 +14,7 @@
 ## 仓库内容（成品包）
 
 本仓库现在**直接分发成品包**：`installer/patch/index-CY7Tnx7_.js` 是已经注入中文的界面 bundle
-（由官方 0.1.10 构建 `a40fe9ab` 生成，sha256 `465e2261…`）。下载解压后直接跑
+（由官方 0.1.10 构建 `a40fe9ab` 生成，sha256 `a7bb5b94…`）。下载解压后直接跑
 `installer\install.bat` 即可，**不需要 Python，也不需要自己生成**。
 
 > ⚠️ 成品包里的 `index-CY7Tnx7_.js` 是 **The Gearfinder Studios 游戏代码的修改版**，

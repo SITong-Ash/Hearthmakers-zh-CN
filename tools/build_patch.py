@@ -108,6 +108,42 @@ def js_string(text):
     return json.dumps(text, ensure_ascii=False)
 
 
+def js_single_quoted(text):
+    """Write a fragment as the inside of a single-quoted JS string."""
+    out = []
+    for ch in text:
+        if ch == '\\':
+            out.append('\\\\')
+        elif ch == "'":
+            out.append("\\'")
+        elif ch == '\n':
+            out.append('\\n')
+        elif ch == '\r':
+            out.append('\\r')
+        elif ch == '\t':
+            out.append('\\t')
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+
+def literal_style(src, leaf):
+    """Which quotes the original literal at this leaf is written with.
+
+    The spans in leaves.json cover only the *text* of a literal, so the patch has
+    to put the translation back inside the same quotes: the bundle stores its
+    text in template literals, and writing a JSON string there would show the
+    quotes on screen.
+    """
+    a, b = leaf['a'], leaf['b']
+    before = src[a - 1] if a > 0 else ''
+    after = src[b] if b < len(src) else ''
+    for style, quote in (('template', '`'), ('double', '"'), ('single', "'")):
+        if before == quote and after == quote:
+            return style
+    return None
+
+
 def load_leaves():
     with open(os.path.join(DATA, 'leaves.json'), encoding='utf-8') as f:
         return json.load(f)
@@ -118,7 +154,7 @@ def load_translations():
         return json.load(f)
 
 
-def build_replacements(leaves, zh):
+def build_replacements(src, leaves, zh):
     """Return sorted (start, end, new_text) edits; raises on shape mismatch."""
     edits = []
     seen = set()
@@ -130,7 +166,15 @@ def build_replacements(leaves, zh):
         if leaf['kind'] == 'str':
             if not isinstance(value, str):
                 raise SystemExit('%s must be a string' % path)
-            edits.append((leaf['a'], leaf['b'], js_string(value)))
+            style = literal_style(src, leaf)
+            if style == 'template':
+                edits.append((leaf['a'], leaf['b'], esc(value)))
+            elif style == 'double':
+                edits.append((leaf['a'], leaf['b'], js_string(value)[1:-1]))
+            elif style == 'single':
+                edits.append((leaf['a'], leaf['b'], js_single_quoted(value)))
+            else:
+                raise SystemExit('%s: cannot tell how its literal is quoted' % path)
         else:
             parts = leaf['parts']
             if not isinstance(value, list) or len(value) != len(parts):
@@ -164,17 +208,24 @@ def apply_edits(src, edits):
 
 
 def render_zh_object(zh, leaves):
-    """Nest the flat path -> text map back into {section:{key:...}} literal."""
-    order = [leaf['path'] for leaf in leaves]
+    r"""Nest the flat path -> text map back into {section:{key:...}} literal.
+
+    Only the plain strings go in: a path written as a function of its parts
+    (`/hud/cleanViewBackKey` is `e=>\`Leave clean view (${e})\``) is already
+    translated in place, and putting an array there would break the lookup that
+    calls it. The merge keeps the function from the base table instead.
+    """
+    order = [leaf['path'] for leaf in leaves if leaf['kind'] == 'str']
+    plain = {leaf['path'] for leaf in leaves if leaf['kind'] == 'str'}
     index = {p: i for i, p in enumerate(order)}
     root = {}
-    for path in sorted(zh, key=lambda p: index.get(p, 0)):
+    for path in sorted((p for p in zh if p in plain), key=lambda p: index.get(p, 0)):
         node = root
         parts = path.strip('/').split('/')
         for part in parts[:-1]:
             node = node.setdefault(part, {})
         value = zh[path]
-        node[parts[-1]] = js_string(value) if isinstance(value, str) else value
+        node[parts[-1]] = js_string(value)
 
     import re
     ident = re.compile(r'^[A-Za-z_$][A-Za-z0-9_$]*$')
@@ -202,7 +253,7 @@ def build(gdir, outdir):
         sys.exit('language-table anchor not unique (%d) - unsupported build' % src.count(ANCHOR_YM))
 
     # 1) swap translated literals in place
-    patched = apply_edits(src, build_replacements(leaves, zh))
+    patched = apply_edits(src, build_replacements(src, leaves, zh))
     if patched.count(ANCHOR_YM) != 1 or patched.count(ANCHOR_DEFAULT_LOCALE) != 1:
         sys.exit('anchors broken after literal edits; aborting')
 
