@@ -65,11 +65,12 @@ if ($prevPatched -ne '' -and $currentHash -eq $prevPatched) {
 # ---- 备份（仅在从官方原版转为汉化时备份一次；覆盖更新不重复备份）----
 if (-not (Test-Path $backupDir)) { New-Item -ItemType Directory $backupDir | Out-Null }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$backupFile = ''
 if (-not $already) {
     $backupFile = Join-Path $backupDir "installed.json.$stamp"
     Copy-Item $manifestPath $backupFile
 }
-Say "已备份原始清单 : $backupFile"
+if ($backupFile) { Say "已备份原始清单 : $backupFile" }
 
 # ---- 写入补丁 blob（内容寻址文件名 = sha256）----
 $blobPath = Join-Path $game "files\$newHash"

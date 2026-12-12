@@ -30,7 +30,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://api.github.com'
-SKIP_DIRS = {'.git', '__pycache__', 'patch', 'work', 'build'}
+SKIP_DIRS = {'.git', '__pycache__', 'work', 'build'}
 SKIP_SUFFIX = ('.pyc', '.zip')
 TEXT_EXT = ('.md', '.json', '.py', '.ps1', '.bat', '.txt', '.yml', '.yaml', '.gitignore')
 
@@ -76,8 +76,6 @@ def collect_files():
                 continue
             full = os.path.join(dirpath, name)
             rel = os.path.relpath(full, ROOT).replace('\\', '/')
-            if rel.startswith('installer/patch/'):
-                continue
             out.append((rel, full))
     return sorted(out)
 

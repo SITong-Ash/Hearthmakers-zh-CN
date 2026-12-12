@@ -6,9 +6,11 @@
    **The Gearfinder Studios** 没有任何隶属、合作、授权或背书关系。项目名称、游戏名称、
    游戏素材及商标均归其各自权利人所有。
 
-2. **未获授权。** 本项目未取得版权方的书面许可。本项目不含、也不分发任何游戏程序、
-   游戏资源、游戏存档或游戏数据文件；补丁由使用者在自己合法持有的游戏副本上本地生成。
-   我们只分发自己撰写的**译文**与**工具脚本**。
+2. **未获授权；随包分发游戏文件的修改版。** 本项目未取得版权方的书面许可。成品包
+   （`installer/patch/`）内含游戏界面 bundle 的中文修改版，该文件版权归 The Gearfinder
+   Studios 所有，本项目不主张任何权利；它仅用于非商业的社区汉化，提供给已合法持有游戏的
+   玩家，可用 `installer\uninstall.bat` 随时移除。本项目不分发游戏 exe、asar、存档或其余
+   游戏资源；译文（`data/`）与工具脚本（`tools/`）由本项目自行撰写。
 
 3. **非商业。** 本项目完全免费，不提供任何付费版本，不接受以本项目名义的捐赠或打赏，
    不包含广告、推广链接或任何形式的变现。请勿将本项目用于商业用途或二次售卖。
@@ -25,7 +27,8 @@
    也不会让使用者在联机中获得任何优势。
 
 7. **版权方异议即下架。** 若 The Gearfinder Studios 或任何权利人认为本项目侵犯其权益，
-   请在仓库提交 issue 说明，我们会在确认后立即删除相关内容（包括译文数据与工具）。
+   请在仓库提交 issue 说明，我们会在确认后立即删除相关内容（包括随包分发的补丁文件、
+   译文数据与工具）。
    本项目无意替代、损害或分流正版的任何利益。
 
 8. **游戏更新可能导致失效。** 本项目适配 Hearthmakers 桌面版 **0.1.10**（游戏内容
@@ -40,9 +43,12 @@
    authorized by The Gearfinder Studios. All game names, assets and trademarks belong to
    their respective owners.
 
-2. **No copyrighted game files.** This repository contains no game executable, archive,
-   asset or save data. The patch is generated locally from the copy of the game the user
-   already owns; only our own translations and tooling are distributed.
+2. **Redistributed patch blob.** This repository distributes a ready-made patch
+   (`installer/patch/index-CY7Tnx7_.js`), which is a modified copy of the game's UI bundle and
+   remains © The Gearfinder Studios. It is provided only for non-commercial fan localization to
+   players who already own the game; we claim no rights to it. No game executable, archive, save
+   data or other game assets are shipped, and the blob can be removed at any time with
+   `installer\uninstall.bat`. Our translations and tooling are our own work.
 
 3. **Non-commercial.** Free of charge, no ads, no donations, no paid versions. Do not sell
    or otherwise commercialize this project.
@@ -58,8 +64,8 @@
 6. **No multiplayer advantage.** Only the local display language changes; game logic,
    balance and sync data are untouched.
 
-7. **Takedown on request.** If a rights holder objects, open an issue and the relevant
-   content will be removed promptly.
+7. **Takedown on request.** If a rights holder objects, open an issue and the relevant content
+   (the redistributed patch blob, translations and tooling) will be removed promptly.
 
 8. **Version-bound.** Built for Hearthmakers desktop 0.1.10 (game content commit
    `a40fe9ab`). Game updates require re-adaptation; the installer refuses to touch files it
